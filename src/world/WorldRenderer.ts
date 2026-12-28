@@ -1280,7 +1280,7 @@ export class WorldRenderer {
           ctx.fillStyle = '#e2e8f0';
           ctx.font = 'bold 11px "Outfit", sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('🔒 12 COINS REQUIRED', prop.x, gy - 16);
+          ctx.fillText(prop.needsSandwichCoin ? '🔒 10 COINS + COIN OF SANDWICH' : '🔒 10 COINS REQUIRED', prop.x, gy - 16);
         }
       } else if (prop.type === 'vending_machine') {
         // The Great Vending Machine of Antiquity

@@ -66,13 +66,13 @@ Each run spans **5 procedurally generated stages**. To open the gate to the next
        ↓
 [Stage 3: Medium or Hard Biome] 
        ↓
-[Stage 4: Hard Biome] ── (Find the Golden Coin of Sandwich)
+[Stage 4: Hard Biome] ── (Must find the Golden Coin of Sandwich)
        ↓
 [Stage 5: The Golden Vault] ── (Ancient Vending Machine dispenses The Golden Sandwich)
 ```
 
 - **Relics**: Between stages, spend coins at the campfire on passive perks for the rest of the run (movement speed, bonus melee damage, a larger quiver, an extra heart, a coin magnet, and cheaper revivals).
-- **The Golden Coin of Sandwich**: Hidden in Stage 4, for the ancient vending machine in Stage 5.
+- **The Golden Coin of Sandwich**: Hidden in Stage 4, at the top center of the map. The Stage 4 gate stays shut without it, because it pays for the ancient vending machine in Stage 5.
 - **The Golden Sandwich**: In Stage 5, the machine drops the sandwich! The knights must escort and carry the sandwich to the extraction gate to claim victory.
 
 ---

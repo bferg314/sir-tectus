@@ -713,12 +713,7 @@ export class Game {
                 this.sound.playCoinCollect(this.runManager.coinsCollectedThisStage);
                 this.particles.emitCoinShine(c.x, c.y);
                 c.isCollected = true;
-                if (this.runManager.isGateUnlocked && prevCount < 10) {
-                  this.sound.playGateUnlock();
-                  this.hud.showToast('10 COINS COLLECTED! THE GOLDEN GATE IS UNSEALED!', 4000);
-                  const gate = this.currentLevel!.props.find(pr => pr.type === 'gate');
-                  if (gate) gate.active = true;
-                }
+                this.announceGateProgress(prevCount);
                 if (this.runManager.isPerfectClear && prevCount < 12) {
                   this.sound.playPerfectClear();
                   this.runManager.totalPurseCoins += 15;
@@ -936,13 +931,7 @@ export class Game {
             this.sound.playCoinCollect(this.runManager.coinsCollectedThisStage);
             this.particles.emitCoinShine(c.x, c.y);
 
-            if (this.runManager.isGateUnlocked && prevCount < 10) {
-              this.sound.playGateUnlock();
-              this.hud.showToast('10 COINS COLLECTED! THE GOLDEN GATE IS UNSEALED!', 4000);
-              // Unlock gate prop
-              const gate = this.currentLevel!.props.find(pr => pr.type === 'gate');
-              if (gate) gate.active = true;
-            }
+            this.announceGateProgress(prevCount);
 
             if (this.runManager.isPerfectClear && prevCount < 12) {
               this.sound.playPerfectClear();
@@ -959,6 +948,7 @@ export class Game {
             this.sound.playSandwichFanfare();
             this.particles.emitRing(c.x, c.y, '#ffd166', 45);
             this.hud.showToast('OBTAINED THE COIN OF SANDWICH! TAKE IT TO MAP 5!', 4000);
+            this.announceGateProgress(this.runManager.coinsCollectedThisStage);
           } else if (c.type === 'holy_condiment') {
             this.runManager.hasHolyCondiment = true;
             this.sound.playSandwichFanfare();
@@ -1037,6 +1027,24 @@ export class Game {
 
     // 10. Off-screen player damage & penalty (lower straggler takes damage, higher player stays safe)
     this.updateOffscreenPlayers(dt);
+  }
+
+  /** Opens the gate once its last requirement is met, or says what is missing at the 10th coin. */
+  private announceGateProgress(prevCount: number): void {
+    const gate = this.currentLevel!.props.find(pr => pr.type === 'gate');
+    if (this.runManager.isGateUnlocked) {
+      if (!gate || gate.active) return;
+      gate.active = true;
+      this.sound.playGateUnlock();
+      this.hud.showToast(
+        this.runManager.currentStage === 4
+          ? '10 COINS AND THE COIN OF SANDWICH! THE GOLDEN GATE IS UNSEALED!'
+          : '10 COINS COLLECTED! THE GOLDEN GATE IS UNSEALED!',
+        4000
+      );
+    } else if (this.runManager.gateRequirement === 'sandwich_coin' && prevCount < 10) {
+      this.hud.showToast('10 COINS COLLECTED! NOW FIND THE COIN OF SANDWICH, TOP CENTER OF THE MAP!', 5000);
+    }
   }
 
   private handleExtractionAltarReach(): void {

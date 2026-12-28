@@ -179,7 +179,8 @@ export class DungeonGenerator {
         h: 120,
         lightColor: '#ffd166',
         lightRadius: 140,
-        active: false // Unlocks when 12 coins collected
+        active: false, // Unlocks when 10 coins are collected (Stage 4 also needs the Coin of Sandwich)
+        needsSandwichCoin: stageNumber === 4
       });
     } else {
       // Map 5 has 0 regular coins required, it's the Golden Sandwich run!

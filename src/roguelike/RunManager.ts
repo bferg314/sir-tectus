@@ -39,8 +39,15 @@ export class RunManager {
     this.totalCoinsGatheredLifetimeRun++;
   }
 
+  /** What the exit gate still needs, or null when it is open. Stage 4 also needs the Coin of Sandwich. */
+  public get gateRequirement(): 'coins' | 'sandwich_coin' | null {
+    if (this.coinsCollectedThisStage < 10) return 'coins';
+    if (this.currentStage === 4 && !this.hasCoinOfSandwich) return 'sandwich_coin';
+    return null;
+  }
+
   public get isGateUnlocked(): boolean {
-    return this.coinsCollectedThisStage >= 10;
+    return this.gateRequirement === null;
   }
 
   public get isPerfectClear(): boolean {
