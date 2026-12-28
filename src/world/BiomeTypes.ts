@@ -21,6 +21,7 @@ export interface InteractiveProp {
   lightColor?: string;
   lightRadius?: number;
   active?: boolean;
+  needsSandwichCoin?: boolean;
 }
 
 export interface Platform {
