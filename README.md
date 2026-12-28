@@ -3,6 +3,8 @@
 > **A 1–4 Player Side-Scrolling Local Co-op Roguelike Adventure**  
 > Built with TypeScript, HTML5 Canvas 2D, and procedural dungeon generation.
 
+**Play in your browser at [sir-tectus.tinyibex.com](https://sir-tectus.tinyibex.com)**
+
 ---
 
 ## 🥪 Overview
@@ -48,14 +50,14 @@ Every knight features distinct armor, a flowing signature cape, unique mobility,
 - **Melee Slash**: Rapid sword strikes with directional aiming.
 - **Down-Thrust Pogo**: Hold Down in mid-air to plunge downward with your blade, bouncing harmlessly off enemy heads, hazards, and spikes while dealing damage.
 - **Archery (Secondary)**: Every knight carries a precision bow with aimable arrows.
-- **Revival Bubbles**: When a knight falls in battle, they float into an ethereal rescue bubble. Living allies (or companion bots) can touch the bubble to pop it and restore their fallen comrade with 1 HP.
+- **Revival Bubbles**: When a knight falls in battle, they float into an ethereal rescue bubble. Living allies (or companion bots) can strike the bubble with a sword to pop it and restore their fallen comrade with 1 HP. A knight's first revival is free; later ones cost up to 3 coins, and without the coins the bubble takes 3 strikes.
 - **Hit Feedback**: Visual floating damage hearts, screen trauma shake, invulnerability frames, and distinct audio impact cues.
 
 ---
 
 ## 🗺️ Roguelike Progression (5-Stage Run)
 
-Each run spans **5 procedurally generated stages**. To open the gate to the next stage, the knights must explore the dungeon and collect all **12 Ancient Coins**. At the exit portal, players choose their next destination from randomly offered biomes:
+Each run spans **5 procedurally generated stages**. To open the gate to the next stage, the knights must explore the dungeon and collect **10 of its 12 Ancient Coins**. Collecting all 12 is a Perfect Clear, worth 15 bonus coins and full health for everyone. At the exit portal, players choose their next destination from randomly offered biomes:
 
 ```
 [Stage 1: Easy Biome] 
@@ -64,13 +66,13 @@ Each run spans **5 procedurally generated stages**. To open the gate to the next
        ↓
 [Stage 3: Medium or Hard Biome] 
        ↓
-[Stage 4: Hard Biome] ── (Must find the Golden Coin of Sandwich)
+[Stage 4: Hard Biome] ── (Find the Golden Coin of Sandwich)
        ↓
 [Stage 5: The Golden Vault] ── (Ancient Vending Machine dispenses The Golden Sandwich)
 ```
 
-- **Relics & Chests**: Open treasure chests throughout each biome to acquire passive roguelike perks (increased movement speed, bonus attack power, quiver expansions, health boosts, and magnet coins).
-- **The Golden Coin of Sandwich**: Hidden in Stage 4; required to power the ancient vending machine in Stage 5.
+- **Relics**: Between stages, spend coins at the campfire on passive perks for the rest of the run (movement speed, bonus melee damage, a larger quiver, an extra heart, a coin magnet, and cheaper revivals).
+- **The Golden Coin of Sandwich**: Hidden in Stage 4, for the ancient vending machine in Stage 5.
 - **The Golden Sandwich**: In Stage 5, the machine drops the sandwich! The knights must escort and carry the sandwich to the extraction gate to claim victory.
 
 ---
@@ -109,7 +111,7 @@ The world features 12 procedurally generated biomes across three difficulty tier
 ### Specialized Difficulty Foes
 - **Vanguard** *(Medium+)*: Heavy tower-shield knight. **Blocks all frontal sword slashes, arrows, and boomerang strikes**. Knights must flank from behind or down-thrust from above. Unleashes a heavy shield bash lunge.
 - **Pyromancer** *(Medium+)*: Arcane fire cultist wielding a magma staff. Lobs arcing **Firebombs** that detonate on impact. Emergency-teleports away in a cloud of brimstone when rushed in close quarters.
-- **Berserker** *(Hard)*: Dual-cleaver executioner that charges at high speed and unleashes a lethal 360° whirlwind strike. Upon reaching $\le 2$ HP, triggers **Blood Rage** ($+35\%$ speed and glowing red rage trails).
+- **Berserker** *(Hard)*: Dual-cleaver executioner that charges at high speed and unleashes a lethal 360° whirlwind strike. Upon reaching $\le 2$ HP, triggers **Blood Rage** (about $+40\%$ speed and glowing red rage trails).
 - **Wraith** *(Hard)*: Ghostly phantom that phases through solid terrain and platform walls. Fires homing **Void Skulls** that seek out knights (skulls can be parried and destroyed with any sword slash).
 
 ### 🌟 Unique Biome Foes (12 Champions)
@@ -118,7 +120,7 @@ Every single biome features its own signature foe with bespoke Canvas 2D artwork
 #### 🟢 Easy Biome Champions (Tier 1)
 | Foe | Biome | HP | Mechanics & Abilities |
 | :--- | :--- | :--- | :--- |
-| **Spore Shroom** | Verdant Canopy | 2 | Hopping fungal creature with a red spotted cap. Releases floating drifting spore clouds. **Bonus**: Down-thrusting onto a Spore Shroom triggers a high-flying *"SUPER POGO!"* jump! |
+| **Spore Shroom** | Verdant Canopy | 3 | Hopping fungal creature with a red spotted cap. Releases floating drifting spore clouds. **Bonus**: Down-thrusting onto a Spore Shroom triggers a high-flying *"SUPER POGO!"* jump! |
 | **Royal Guard** | Royal Courtyard | 3 | Disciplined garrison sentry in gleaming steel plate with gold trim and crested plumage. Performs telegraphed halberd lunges with extended horizontal reach. |
 | **Tide Lurker** | Sunlit Aqueducts | 2 | Amphibious blue crustacean predator that scurries across platforms and spits parabolic pressurized water orbs. |
 | **Crystal Crawler** | Whispering Grottos | 3 | Gem-carapace beetle with **50% knockback resistance**. Periodically anchors itself to detonate an explosive radial burst of 3 sharp purple crystal shards. |
@@ -128,14 +130,14 @@ Every single biome features its own signature foe with bespoke Canvas 2D artwork
 | :--- | :--- | :--- | :--- |
 | **Steam Automaton** | Clockwork Foundry | 4 | Heavy brass robot with a whirring circular saw. Revs up for high-velocity buzzsaw charges and vents blinding scalding steam bursts from its chimney exhaust. |
 | **Magma Brute** | Molten Caverns | 5 | Obsidian golem coursing with volcanic magma veins. Executes violent headbutt charges and heaves arcing molten magma blobs that splash on impact. |
-| **Frost Yeti** | Frostpeak Summit | 4 | Horned snow beast that leaps between ledges, slams the ground with shockwaves, and breathes piercing icy frost shards across long sightlines. |
+| **Frost Yeti** | Frostpeak Summit | 5 | Horned snow beast that leaps between ledges, slams the ground with shockwaves, and breathes piercing icy frost shards across long sightlines. |
 | **Drowned Revenant** | Sunken Catacombs | 4 | Spectral barnacle-encrusted sailor wielding a rusty ship anchor. Delivers wide-cleaving anchor swings and conjures wavy necrotic dread souls. |
 
 #### 🔴 Hard Biome Champions (Tier 3)
 | Foe | Biome | HP | Mechanics & Abilities |
 | :--- | :--- | :--- | :--- |
 | **Aether Valkyrie** | Celestial Spires | 5 | Winged sky warrior floating gracefully under low gravity. Glides effortlessly across sky chasms and casts high-speed celestial sun spears. |
-| **Void Weaver** | Astral Void | 4 | Zero-gravity cosmic horror crowned with starry horns. Emits drifting dark void singularities and **phases/teleports away** when struck in melee. |
+| **Void Weaver** | Astral Void | 5 | Zero-gravity cosmic horror crowned with starry horns. Emits drifting dark void singularities and **phases/teleports away** when struck in melee. |
 | **Infernal Demon** | Infernal Core | 6 | Winged volcanic devil with curved obsidian horns. Leaps skyward to crash down with seismic force, launching ground-running hellfire waves across platform surfaces. |
 | **Death Knight** | Cursed Necropolis | 6 | Armored bone juggernaut with **50% knockback resistance** and glowing green eyes. Wields a runic broadsword and channels a necrotic soul vortex to reel distant knights into melee range. |
 
@@ -182,20 +184,21 @@ When playing with fewer than 4 human players, intelligent companion bots can fil
 
 ## 🎮 Controls
 
-The game supports full keyboard/mouse navigation and up to 4 simultaneous gamepads (Xbox, PlayStation, Switch Pro, generic USB) with haptic rumble feedback and automatic button glyph detection.
+The game supports keyboard play for two players and up to 4 simultaneous gamepads (Xbox, PlayStation, Switch Pro, generic USB) with haptic rumble feedback and automatic button glyph detection.
 
-### Keyboard & Mouse (Player 1 Default)
-| Action | Key |
-| :--- | :--- |
-| **Move Left / Right** | `A` / `D` or `Left` / `Right` |
-| **Crouch / Drop Down / Aim Down** | `S` or `Down` |
-| **Look Up / Aim Up** | `W` or `Up` |
-| **Jump / Double Jump** | `Space` |
-| **Melee Attack (Sword)** | `F` or `Left Click` |
-| **Ranged Attack (Bow)** | `G` or `Right Click` |
-| **Signature Ability** | `E` |
-| **Air Dash / Slide** | `Left Shift` |
-| **Pause / Menu** | `Escape` |
+### Keyboard
+| Action | Player 1 | Player 2 |
+| :--- | :--- | :--- |
+| **Move Left / Right** | `A` / `D` | `Left` / `Right` |
+| **Crouch / Drop Down / Aim Down** | `S` | `Down` |
+| **Look Up / Aim Up** | `W` | `Up` |
+| **Jump / Double Jump** | `Space` or `W` | `Up` or Numpad `0` |
+| **Melee Attack (Sword)** | `F` or `J` | `/` or Numpad `1` |
+| **Ranged Attack (Bow)** | Hold `G` or `K`, release to fire | Hold `.` or Numpad `2`, release to fire |
+| **Signature Ability** | `E`, `R` or `L` | `,` or Numpad `3` |
+| **Air Dash / Slide** | `Left Shift` or `Q` | `Right Shift` or Numpad `Enter` |
+| **Toss the Sandwich** | `T` | Numpad `.` |
+| **Pause / Menu** | `Escape` or `P` | `Escape` or `P` |
 
 ### Gamepad (Players 1–4)
 | Action | Xbox | PlayStation | Switch |
@@ -205,43 +208,10 @@ The game supports full keyboard/mouse navigation and up to 4 simultaneous gamepa
 | **Melee Attack** | `X` | `◻` | `Y` |
 | **Ranged Attack** | `B` | `◯` | `A` |
 | **Signature Ability** | `Y` | `△` | `X` |
-| **Air Dash / Slide** | `Right Trigger` / `RB` | `R2` / `R1` | `ZR` / `R` |
+| **Air Dash / Slide** | Any bumper or trigger | Any bumper or trigger | Any bumper or trigger |
 | **Pause / Menu** | `Start` | `Options` | `+` |
 
 *Gamepad menus can be navigated entirely using the D-Pad or Left Stick with `A` (Submit) and `B` (Back).*
-
----
-
-## 🛠️ Development & Building
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- `npm`
-
-### Installation
-```bash
-git clone https://github.com/your-username/sir-tectus.git
-cd sir-tectus
-npm install
-```
-
-### Run Locally (Dev Server)
-```bash
-npm run dev
-```
-Open your browser at `http://localhost:5173/`.
-
-### Production Build
-```bash
-npm run build
-```
-Compiles TypeScript and bundles production assets via Vite into `/dist`.
-
-### Electron Desktop Launcher
-To run as a desktop application:
-```bash
-npx electron .
-```
 
 ---
 
@@ -267,12 +237,13 @@ sir-tectus/
     │   ├── Game.ts              # Master game coordinator, state machine & stage flow
     │   ├── GameLoop.ts          # Fixed-timestep physics (60Hz) with delta rendering
     │   ├── Camera.ts            # Smooth follow camera with trauma-based screen shake
-    │   ├── InputManager.ts      # Keyboard, mouse, and 4-slot gamepad polling
+    │   ├── InputManager.ts      # Keyboard and 4-slot gamepad polling
     │   ├── SoundEngine.ts       # Procedural sound effects via Web Audio API
     │   ├── ParticleSystem.ts    # Weather, embers, blood, dust, and magic particles
-    │   └── SaveManager.ts       # LocalStorage persistence for victories and unlocks
+    │   ├── SaveManager.ts       # LocalStorage persistence for victories and unlocks
+    │   └── ai/                  # Companion bot senses, decisions, and tactics
     ├── entities/
-    │   ├── Player.ts            # Base Knight physics, state machine, and bot AI logic
+    │   ├── Player.ts            # Base Knight physics and state machine
     │   ├── knights/             # Concrete knight classes with unique abilities
     │   │   ├── SirTectus.ts
     │   │   ├── SirBareti.ts
@@ -301,15 +272,21 @@ sir-tectus/
 
 ## 🚀 Building & Running
 
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v22.12 or higher)
+- `npm`
+
 ### Web Version
 ```bash
-# Install dependencies
+# Clone and install dependencies
+git clone https://github.com/bferg314/sir-tectus.git
+cd sir-tectus
 npm install
 
-# Run local Vite dev server
+# Run local Vite dev server at http://localhost:5173/
 npm run dev
 
-# Build optimized web bundle
+# Type-check and build the web bundle into dist/
 npm run build
 
 # Preview production build locally
@@ -318,7 +295,7 @@ npm run preview
 
 ### Desktop Application (Electron)
 ```bash
-# Run desktop version locally in Electron (hot reloads Vite dist)
+# Build, then run the desktop version locally in Electron
 npm run electron:dev
 
 # Package Windows binaries (.exe installer and portable x64)
@@ -327,9 +304,11 @@ npm run dist:win
 # Package macOS binaries (.dmg and .zip for x64 & arm64)
 npm run dist:mac
 
-# Package Linux binaries (.AppImage and .deb for x64)
+# Package the Linux .AppImage for x64
 npm run dist:linux
 ```
+
+The `.deb` on the releases page is built by the release workflow.
 
 ### 📦 Official Desktop Releases
 Pre-built native desktop binaries for Windows (`.exe` installer & portable), macOS (`.dmg` & `.zip` for Apple Silicon arm64 & Intel x64), and Linux (`.AppImage` & `.deb`) are available directly from [GitHub Releases](https://github.com/bferg314/sir-tectus/releases).
