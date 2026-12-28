@@ -35,7 +35,7 @@ function explore(level: DungeonLevel) {
       const touches = (c: { x: number; y: number }, r: number) => Math.hypot(p.x - c.x, p.y - 20 - c.y) <= r;
       level.coinSpawns.forEach((c, i) => { if (touches(c, 34)) coins.add(i); });
       if (touches(level.sandwichCoinSpawn!, 44)) golden = true;
-      if (Math.hypot(p.x - level.exitPoint.x, p.y - level.exitPoint.y) < 60) exit = true;
+      if (Math.hypot(p.x - level.exitPoint.x, p.y - p.height * 0.5 - level.exitPoint.y) < 60) exit = true;
       if (f > 3 && p.isGrounded) {
         const on = level.platforms.find(q => q.y === p.y && p.x + 13 > q.x && p.x - 13 < q.x + q.w);
         if (on && !seen.has(on)) { seen.add(on); queue.push(on); }

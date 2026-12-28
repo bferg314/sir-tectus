@@ -980,7 +980,8 @@ export class Game {
     // 6. Check Exit Gate (Maps 1-4)
     if (this.runManager.currentStage < 5 && this.runManager.isGateUnlocked) {
       const exit = this.currentLevel.exitPoint;
-      const anyNear = this.players.some(p => p.isAlive && !p.isInBubble && Math.hypot(p.x - exit.x, p.y - exit.y) < 60);
+      // Measured from the knight's middle: p.y is the feet, which rest exactly 60 below the exit point
+      const anyNear = this.players.some(p => p.isAlive && !p.isInBubble && Math.hypot(p.x - exit.x, p.y - p.height * 0.5 - exit.y) < 60);
       if (anyNear) {
         this.openBranchingPortals();
       }
