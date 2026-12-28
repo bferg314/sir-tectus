@@ -307,6 +307,9 @@ export class Game {
       ref: this.runManager
     };
 
+    // Low-gravity biomes (Celestial Spires, Astral Void); 1 everywhere else
+    const gravityMultiplier = this.currentLevel.biome.gravityMultiplier ?? 1;
+
     // 1. Update Players
     for (let i = 0; i < this.players.length; i++) {
       const p = this.players[i];
@@ -319,7 +322,7 @@ export class Game {
         input = this.botBrain.getBotInput(p, this, dt);
       }
 
-      p.updateBase(dt, input, this.currentLevel.platforms, this.projectiles, this.players, purseWrapper, this.runManager.activeRelics);
+      p.updateBase(dt, input, this.currentLevel.platforms, this.projectiles, this.players, purseWrapper, this.runManager.activeRelics, gravityMultiplier);
       p.performAbility(dt, input, this.projectiles);
 
       // Footstep dust & jumping particle effects
@@ -853,7 +856,7 @@ export class Game {
     // 3. Update Enemies
     for (let i = 0; i < this.enemies.length; i++) {
       const e = this.enemies[i];
-      e.update(dt, this.currentLevel.platforms, this.players, this.projectiles);
+      e.update(dt, this.currentLevel.platforms, this.players, this.projectiles, gravityMultiplier);
 
       // Melee attack players
       if (e.isAlive && !e.isDying) {

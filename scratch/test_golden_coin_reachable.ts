@@ -31,7 +31,7 @@ function explore(level: DungeonLevel) {
     p.isGrounded = true;
     for (let f = 0; f < 150; f++) {
       const press = secondJump >= 0 && (f === 0 || f === secondJump);
-      p.updateBase(DT, input(f < holdFrames ? dir : 0, secondJump >= 0, press), level.platforms, [], [p], { coins: 0 });
+      p.updateBase(DT, input(f < holdFrames ? dir : 0, secondJump >= 0, press), level.platforms, [], [p], { coins: 0 }, undefined, level.biome.gravityMultiplier);
       const touches = (c: { x: number; y: number }, r: number) => Math.hypot(p.x - c.x, p.y - 20 - c.y) <= r;
       level.coinSpawns.forEach((c, i) => { if (touches(c, 34)) coins.add(i); });
       if (touches(level.sandwichCoinSpawn!, 44)) golden = true;
