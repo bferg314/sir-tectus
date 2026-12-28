@@ -125,7 +125,8 @@ export abstract class Player {
     projectiles: Projectile[],
     allPlayers: Player[],
     teamPurse: { coins: number },
-    activeRelics?: Set<string>
+    activeRelics?: Set<string>,
+    gravityMultiplier: number = 1
   ): void {
     this.animTimer += dt;
 
@@ -247,7 +248,7 @@ export abstract class Player {
       if (this.isCpu && input.jump && this.vy < 0) {
         grav = 1040; // Floatier, smoother upward arc for companion bot!
       }
-      this.vy += grav * dt;
+      this.vy += grav * gravityMultiplier * dt;
       if (this.vy > 850) this.vy = 850;
     }
 

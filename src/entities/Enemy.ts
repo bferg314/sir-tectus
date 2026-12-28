@@ -144,7 +144,8 @@ export class Enemy {
     dt: number,
     platforms: Platform[],
     players: { x: number; y: number; isAlive: boolean; isInBubble?: boolean }[],
-    projectiles: Projectile[]
+    projectiles: Projectile[],
+    gravityMultiplier: number = 1
   ): void {
     if (!this.isAlive) return;
 
@@ -357,7 +358,7 @@ export class Enemy {
     } else {
       // Ground enemies: Grunt, Archer, Vanguard, Pyromancer, Berserker
       const prevY = this.y;
-      this.vy += 880 * dt; // Gravity
+      this.vy += 880 * gravityMultiplier * dt; // Gravity
 
       if (this.isAggro && this.targetPlayer) {
         this.facingLeft = this.targetPlayer.x < this.x;
